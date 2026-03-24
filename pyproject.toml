@@ -1,0 +1,96 @@
+[project]
+name = "case-load-cuha"
+version = "1.1.1"
+description = "CUHA case load tracking and analysis"
+readme = "README.md"
+requires-python = ">=3.10"
+license = {text = "MIT"}
+authors = [
+    {name = "Luis Campoy", email = "luis.campoy@cornell.edu"}
+]
+keywords = ["anesthesia", "veterinary", "case-load", "data-analysis"]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Intended Audience :: Anesthesia Scheduler/ Anesthesia Section",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+]
+
+dependencies = [
+    "pandas>=3.0.0",
+    "playwright>=1.40.0",
+    "requests>=2.31.0",
+    "pdfplumber>=0.11.9",
+    "python-dotenv>=1.2.1",
+    "seaborn>=0.13.2",
+    "matplotlib>=3.10.8",
+    "openpyxl>=3.1.0",
+    "pip==26.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=7.0.0",
+    "black>=23.0.0",
+    "mypy>=1.0.0",
+    "flake8>=6.0.0",
+    "ipython>=8.0.0",
+]
+
+[project.scripts]
+case-load = "src.main:main"
+
+[project.urls]
+Homepage = "https://github.com/LuisCampoy/"
+Repository = "https://github.com/LuisCampoy/case_load_cuha"
+
+[build-system]
+requires = ["setuptools>=61.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools]
+packages = ["src", "src.utils"]
+
+[tool.setuptools.package-data]
+src = ["py.typed"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+python_files = ["test_*.py"]
+python_classes = ["Test*"]
+python_functions = ["test_*"]
+addopts = "-v --tb=short"
+
+[tool.black]
+line-length = 120
+target-version = ["py310", "py311", "py312"]
+include = '\.pyi?$'
+extend-exclude = '''
+/(
+  # directories
+  \.eggs
+  | \.git
+  | \.venv
+  | build
+  | dist
+)/
+'''
+
+[tool.mypy]
+python_version = "3.10"
+warn_return_any = true
+warn_unused_configs = true
+disallow_untyped_defs = false
+disallow_incomplete_defs = false
+check_untyped_defs = true
+ignore_missing_imports = true
+
+[[tool.mypy.overrides]]
+module = "pandas.*"
+ignore_missing_imports = true
+
+[[tool.mypy.overrides]]
+module = "playwright.*"
+ignore_missing_imports = true
